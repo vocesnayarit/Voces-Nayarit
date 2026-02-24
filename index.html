@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voces Nayarit — Despojo Institucionalizado</title>
+<meta name="description" content="Plataforma colectiva de víctimas del Megaoperativo Nuevo Nayarit. Documenta, denuncia y únete al caso jurídico colectivo contra el despojo de tierras en Bahía de Banderas.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-primary: #1a1714;
+    --bg-secondary: #211e19;
+    --bg-card: #2a2520;
+    --bg-card-hover: #332e28;
+    --text-primary: #e8e0d4;
+    --text-secondary: #b0a494;
+    --text-muted: #706558;
+    --accent: #b5452a;
+    --accent-light: #d4593a;
+    --accent-muted: #8c3820;
+    --earth: #8b7355;
+    --earth-light: #a8956f;
+    --earth-dark: #5c4d3a;
+    --olive: #4a5a3a;
+    --olive-muted: #3a4830;
+    --sand: #c9b896;
+    --sand-dark: #8a7d65;
+    --border: #3a332b;
+    --border-light: #4a4238;
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+body {
+font-family: var(–sans);
+background: var(–bg-primary);
+color: var(–text-primary);
+line-height: 1.7;
+font-weight: 400;
+overflow-x: hidden;
+}
+
+::selection {
+background: var(–accent);
+color: white;
+}
+
+/* ═══════ NAVIGATION ═══════ */
+nav {
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+z-index: 1000;
+background: rgba(26, 23, 20, 0.92);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(–border);
+padding: 0 2rem;
+}
+
+nav .nav-inner {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+height: 60px;
+}
+
+nav .nav-brand {
+font-family: var(–serif);
+font-size: 1rem;
+font-weight: 700;
+color: var(–sand);
+letter-spacing: 0.02em;
+}
+
+nav .nav-links {
+display: flex;
+gap: 2rem;
+list-style: none;
+}
+
+nav .nav-links a {
+color: var(–text-secondary);
+text-decoration: none;
+font-size: 0.85rem;
+transition: color 0.3s;
+font-weight: 500;
+}
+
+nav .nav-links a:hover { color: var(–text-primary); }
+
+.nav-cta {
+background: var(–accent);
+color: white !important;
+padding: 0.45rem 1.1rem;
+border-radius: 2px;
+font-weight: 600;
+}
+.nav-cta:hover { background: var(–accent-light); }
+
+/* ═══════ HERO ═══════ */
+.hero {
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+padding: 0 2rem 5rem;
+position: relative;
+overflow: hidden;
+}
+
+.hero-bg {
+position: absolute;
+inset: 0;
+background-image: url(‘hero-bg.jpg’);
+background-size: cover;
+background-position: center 30%;
+filter: brightness(0.35) saturate(0.7) sepia(0.2);
+}
+
+.hero-bg-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(
+to bottom,
+rgba(26, 23, 20, 0.3) 0%,
+rgba(26, 23, 20, 0.5) 40%,
+rgba(26, 23, 20, 0.85) 70%,
+rgba(26, 23, 20, 1) 100%
+);
+}
+
+.hero-inner {
+max-width: 1200px;
+margin: 0 auto;
+width: 100%;
+position: relative;
+z-index: 2;
+}
+
+.hero-eyebrow {
+font-family: var(–mono);
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–sand);
+margin-bottom: 1.5rem;
+display: flex;
+align-items: center;
+gap: 0.8rem;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-eyebrow::before {
+content: ‘’;
+width: 30px;
+height: 2px;
+background: var(–accent);
+}
+
+.hero h1 {
+font-family: var(–serif);
+font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+font-weight: 700;
+line-height: 1.15;
+margin-bottom: 1.5rem;
+max-width: 800px;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero h1 em {
+font-style: italic;
+color: var(–accent-light);
+}
+
+.hero-subtitle {
+font-size: 1.15rem;
+color: var(–text-secondary);
+max-width: 600px;
+margin-bottom: 2.5rem;
+line-height: 1.8;
+opacity: 0;
+animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-stats {
+display: flex;
+gap: 2.5rem;
+flex-wrap: wrap;
+margin-bottom: 2.5rem;
+padding-top: 2rem;
+border-top: 1px solid var(–border-light);
+opacity: 0;
+animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.hero-stat { display: flex; flex-direction: column; }
+
+.hero-stat-number {
+font-family: var(–serif);
+font-size: 2.2rem;
+font-weight: 700;
+color: var(–sand);
+line-height: 1;
+}
+
+.hero-stat-label {
+font-size: 0.75rem;
+color: var(–text-muted);
+letter-spacing: 0.08em;
+text-transform: uppercase;
+margin-top: 0.3rem;
+}
+
+.hero-actions {
+display: flex;
+gap: 1rem;
+flex-wrap: wrap;
+opacity: 0;
+animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.btn-primary {
+background: var(–accent);
+color: white;
+padding: 0.9rem 2rem;
+border: none;
+font-family: var(–sans);
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+transition: all 0.3s;
+}
+
+.btn-primary:hover {
+background: var(–accent-light);
+transform: translateY(-1px);
+}
+
+.btn-secondary {
+background: transparent;
+color: var(–text-primary);
+padding: 0.9rem 2rem;
+border: 1px solid var(–border-light);
+font-family: var(–sans);
+font-size: 0.9rem;
+font-weight: 500;
+cursor: pointer;
+text-decoration: none;
+display: inline-flex;
+align-items: center;
+gap: 0.5rem;
+transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+border-color: var(–earth);
+background: rgba(139, 115, 85, 0.08);
+}
+
+/* ═══════ SECTIONS ═══════ */
+section {
+padding: 5rem 2rem;
+position: relative;
+}
+
+.section-inner {
+max-width: 1200px;
+margin: 0 auto;
+}
+
+.section-eyebrow {
+font-family: var(–mono);
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–earth);
+margin-bottom: 0.8rem;
+}
+
+.section-title {
+font-family: var(–serif);
+font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+font-weight: 700;
+margin-bottom: 1.2rem;
+line-height: 1.2;
+}
+
+.section-desc {
+font-size: 1.05rem;
+color: var(–text-secondary);
+max-width: 650px;
+margin-bottom: 2.5rem;
+line-height: 1.8;
+}
+
+.section-divider {
+width: 100%;
+height: 1px;
+background: linear-gradient(90deg, var(–border), transparent);
+}
+
+/* ═══════ PROCESO QUOTE ═══════ */
+.proceso-banner {
+padding: 3.5rem 2rem;
+background: var(–bg-secondary);
+border-top: 1px solid var(–border);
+border-bottom: 1px solid var(–border);
+position: relative;
+}
+
+.proceso-banner::before {
+content: ‘’;
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 3px;
+background: var(–accent);
+}
+
+.proceso-banner blockquote {
+max-width: 900px;
+margin: 0 auto;
+font-family: var(–serif);
+font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+font-style: italic;
+line-height: 1.7;
+color: var(–text-primary);
+}
+
+.proceso-banner cite {
+display: block;
+max-width: 900px;
+margin: 1rem auto 0;
+font-family: var(–mono);
+font-size: 0.75rem;
+color: var(–earth);
+font-style: normal;
+letter-spacing: 0.03em;
+}
+
+/* ═══════ CONTEXTO ═══════ */
+#contexto {
+background: var(–bg-secondary);
+}
+
+.context-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.5rem;
+}
+
+.context-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+padding: 2rem;
+transition: all 0.3s;
+position: relative;
+}
+
+.context-card:hover {
+border-color: var(–border-light);
+background: var(–bg-card-hover);
+}
+
+.context-card-icon {
+width: 40px;
+height: 40px;
+margin-bottom: 1rem;
+color: var(–accent);
+}
+
+.context-card-icon svg {
+width: 100%;
+height: 100%;
+stroke: var(–accent);
+fill: none;
+stroke-width: 1.5;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+
+.context-card h3 {
+font-family: var(–serif);
+font-size: 1.15rem;
+font-weight: 700;
+margin-bottom: 0.6rem;
+color: var(–text-primary);
+}
+
+.context-card p {
+color: var(–text-secondary);
+font-size: 0.9rem;
+line-height: 1.7;
+}
+
+/* ═══════ TIMELINE ═══════ */
+.timeline {
+margin-top: 3rem;
+position: relative;
+padding-left: 2.5rem;
+}
+
+.timeline::before {
+content: ‘’;
+position: absolute;
+left: 0;
+top: 0;
+bottom: 0;
+width: 2px;
+background: linear-gradient(180deg, var(–accent-muted), var(–border));
+}
+
+.timeline-item {
+margin-bottom: 2rem;
+position: relative;
+}
+
+.timeline-item::before {
+content: ‘’;
+position: absolute;
+left: -2.5rem;
+top: 0.5rem;
+width: 8px;
+height: 8px;
+background: var(–accent);
+border-radius: 50%;
+transform: translateX(-3px);
+}
+
+.timeline-year {
+font-family: var(–mono);
+font-size: 0.7rem;
+color: var(–earth-light);
+letter-spacing: 0.1em;
+margin-bottom: 0.2rem;
+}
+
+.timeline-text {
+color: var(–text-secondary);
+font-size: 0.9rem;
+line-height: 1.6;
+}
+
+.timeline-text strong {
+color: var(–text-primary);
+font-weight: 600;
+}
+
+/* ═══════ CASOS ═══════ */
+.cases-counter {
+display: flex;
+gap: 3rem;
+flex-wrap: wrap;
+margin-bottom: 2.5rem;
+}
+
+.counter-item { text-align: left; }
+
+.counter-number {
+font-family: var(–serif);
+font-size: 2.5rem;
+font-weight: 700;
+color: var(–sand);
+line-height: 1;
+}
+
+.counter-number .plus { color: var(–accent); }
+
+.counter-label {
+font-size: 0.75rem;
+color: var(–text-muted);
+text-transform: uppercase;
+letter-spacing: 0.08em;
+margin-top: 0.3rem;
+}
+
+/* ═══════ MAP ═══════ */
+.map-container {
+width: 100%;
+height: 400px;
+border: 1px solid var(–border);
+margin-top: 2rem;
+position: relative;
+overflow: hidden;
+background: var(–bg-card);
+}
+
+.map-container iframe {
+width: 100%;
+height: 100%;
+border: none;
+filter: saturate(0.6) brightness(0.85) contrast(1.1);
+}
+
+.map-label {
+position: absolute;
+bottom: 0;
+left: 0;
+right: 0;
+background: rgba(26, 23, 20, 0.9);
+padding: 0.8rem 1.2rem;
+font-size: 0.8rem;
+color: var(–text-secondary);
+display: flex;
+align-items: center;
+gap: 0.5rem;
+}
+
+.map-label .dot {
+width: 8px;
+height: 8px;
+background: var(–accent);
+border-radius: 50;
+display: inline-block;
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.4; }
+}
+
+.cases-placeholder {
+background: var(–bg-card);
+border: 1px solid var(–border);
+padding: 3rem;
+text-align: center;
+}
+
+.cases-placeholder-icon {
+width: 48px;
+height: 48px;
+margin: 0 auto 1rem;
+color: var(–earth);
+}
+
+.cases-placeholder-icon svg {
+width: 100%;
+height: 100%;
+stroke: var(–earth);
+fill: none;
+stroke-width: 1.5;
+}
+
+.cases-placeholder h3 {
+font-family: var(–serif);
+font-size: 1.2rem;
+margin-bottom: 0.8rem;
+}
+
+.cases-placeholder p {
+color: var(–text-secondary);
+font-size: 0.9rem;
+margin-bottom: 1.5rem;
+max-width: 500px;
+margin-left: auto;
+margin-right: auto;
+}
+
+/* ═══════ FORM ═══════ */
+.form-container {
+display: grid;
+grid-template-columns: 1fr 1.2fr;
+gap: 3rem;
+align-items: start;
+}
+
+.form-info h3 {
+font-family: var(–serif);
+font-size: 1.3rem;
+margin-bottom: 1rem;
+}
+
+.form-info p {
+color: var(–text-secondary);
+line-height: 1.8;
+margin-bottom: 1.5rem;
+font-size: 0.95rem;
+}
+
+.form-guarantees {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 0.7rem;
+}
+
+.form-guarantees li {
+display: flex;
+align-items: flex-start;
+gap: 0.6rem;
+color: var(–text-secondary);
+font-size: 0.9rem;
+line-height: 1.5;
+}
+
+.check {
+color: var(–olive);
+font-weight: 700;
+font-size: 1rem;
+flex-shrink: 0;
+margin-top: 0.1rem;
+}
+
+.form-fields {
+background: var(–bg-card);
+border: 1px solid var(–border);
+padding: 2rem;
+}
+
+.form-group {
+margin-bottom: 1.2rem;
+}
+
+.form-group label {
+display: block;
+font-size: 0.8rem;
+font-weight: 600;
+color: var(–text-secondary);
+margin-bottom: 0.4rem;
+letter-spacing: 0.02em;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+width: 100%;
+padding: 0.7rem 0.9rem;
+background: var(–bg-primary);
+border: 1px solid var(–border);
+color: var(–text-primary);
+font-family: var(–sans);
+font-size: 0.9rem;
+transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+outline: none;
+border-color: var(–earth);
+}
+
+.form-group textarea {
+min-height: 120px;
+resize: vertical;
+}
+
+.form-group select {
+cursor: pointer;
+appearance: none;
+background-image: url(“data:image/svg+xml,%3Csvg xmlns=‘http://www.w3.org/2000/svg’ width=‘12’ height=‘12’ viewBox=‘0 0 24 24’ fill=‘none’ stroke=’%23706558’ stroke-width=‘2’%3E%3Cpolyline points=‘6 9 12 15 18 9’%3E%3C/polyline%3E%3C/svg%3E”);
+background-repeat: no-repeat;
+background-position: right 0.9rem center;
+padding-right: 2.5rem;
+}
+
+.form-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1rem;
+}
+
+.form-note {
+font-size: 0.75rem;
+color: var(–text-muted);
+margin-top: 0.8rem;
+text-align: center;
+}
+
+/* ═══════ ALIADOS ═══════ */
+#aliados {
+background: var(–bg-secondary);
+}
+
+.aliados-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.5rem;
+}
+
+.aliado-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+padding: 2rem;
+transition: all 0.3s;
+}
+
+.aliado-card:hover {
+border-color: var(–earth-dark);
+background: var(–bg-card-hover);
+}
+
+.aliado-tag {
+font-family: var(–mono);
+font-size: 0.65rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–earth);
+margin-bottom: 1rem;
+}
+
+.aliado-card h3 {
+font-family: var(–serif);
+font-size: 1.1rem;
+font-weight: 700;
+margin-bottom: 0.8rem;
+}
+
+.aliado-card p {
+color: var(–text-secondary);
+font-size: 0.88rem;
+line-height: 1.7;
+margin-bottom: 1.2rem;
+}
+
+.aliado-card a {
+color: var(–sand);
+text-decoration: none;
+font-size: 0.85rem;
+font-weight: 600;
+transition: color 0.3s;
+}
+
+.aliado-card a:hover { color: var(–accent-light); }
+
+/* ═══════ FOOTER ═══════ */
+footer {
+padding: 3rem 2rem;
+border-top: 1px solid var(–border);
+background: var(–bg-primary);
+}
+
+.footer-inner {
+max-width: 1200px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 2rem;
+flex-wrap: wrap;
+}
+
+.footer-brand {
+font-family: var(–serif);
+font-size: 1rem;
+font-weight: 700;
+color: var(–sand);
+margin-bottom: 0.5rem;
+}
+
+.footer-tagline {
+color: var(–text-muted);
+font-size: 0.85rem;
+max-width: 350px;
+line-height: 1.6;
+}
+
+.footer-contact {
+display: flex;
+flex-direction: column;
+gap: 0.4rem;
+}
+
+.footer-contact a {
+color: var(–text-secondary);
+text-decoration: none;
+font-size: 0.85rem;
+font-family: var(–mono);
+transition: color 0.3s;
+}
+
+.footer-contact a:hover { color: var(–sand); }
+
+.footer-legal {
+width: 100%;
+margin-top: 1.5rem;
+padding-top: 1.5rem;
+border-top: 1px solid var(–border);
+}
+
+.footer-legal p {
+color: var(–text-muted);
+font-size: 0.75rem;
+line-height: 1.6;
+}
+
+/* ═══════ ANIMATIONS ═══════ */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(25px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ═══════ TEXTURE OVERLAY ═══════ */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+pointer-events: none;
+z-index: 9999;
+opacity: 0.03;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’/%3E%3C/svg%3E”);
+background-repeat: repeat;
+background-size: 256px 256px;
+}
+
+/* ═══════ URGENCY BAR ═══════ */
+.urgency-bar {
+background: var(–accent-muted);
+color: var(–sand);
+text-align: center;
+padding: 0.5rem 1rem;
+font-size: 0.78rem;
+font-weight: 500;
+letter-spacing: 0.03em;
+position: fixed;
+top: 60px;
+left: 0;
+right: 0;
+z-index: 999;
+}
+
+/* ═══════ RESPONSIVE ═══════ */
+@media (max-width: 900px) {
+.context-grid,
+.aliados-grid { grid-template-columns: 1fr; }
+.form-container { grid-template-columns: 1fr; }
+.form-row { grid-template-columns: 1fr; }
+.hero-stats { gap: 1.5rem; }
+.cases-counter { gap: 1.5rem; }
+nav .nav-links { display: none; }
+.hero { padding-bottom: 3rem; }
+.footer-inner { flex-direction: column; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Voces Nayarit</div>
+    <ul class="nav-links">
+      <li><a href="#contexto">Qué Sucede</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#aliados">Medios & Aliados</a></li>
+      <li><a href="#reporta" class="nav-cta">Reporta tu Caso</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- URGENCY BAR -->
+
+<div class="urgency-bar">
+  Más de 100 familias afectadas por despojo institucional en Nayarit — Tu caso puede ser parte de la acción legal colectiva
+</div>
+
+<!-- HERO -->
+
+<section class="hero" style="padding-top: 10rem;">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Nayarit, México — 2021–2026</div>
+    <h1>Despojo de tierras<br>disfrazado de <em>justicia</em></h1>
+    <p class="hero-subtitle">
+      El gobierno de Nayarit ha convertido el Megaoperativo Nuevo Nayarit en un sistema de extorsión institucional. 
+      Bajo la consigna de "recuperar" terrenos turísticos en Bahía de Banderas, se fabrican carpetas de investigación, 
+      se ejecutan órdenes de aprehensión y se aplica prisión preventiva como herramienta de intimidación.
+    </p>
+
+```
+<div class="hero-stats">
+  <div class="hero-stat">
+    <div class="hero-stat-number">100+</div>
+    <div class="hero-stat-label">Víctimas identificadas</div>
+  </div>
+  <div class="hero-stat">
+    <div class="hero-stat-number">9.6M</div>
+    <div class="hero-stat-label">m² confiscados</div>
+  </div>
+  <div class="hero-stat">
+    <div class="hero-stat-number">$50B+</div>
+    <div class="hero-stat-label">MXN en valor estimado</div>
+  </div>
+  <div class="hero-stat">
+    <div class="hero-stat-number">80+</div>
+    <div class="hero-stat-label">Inmuebles "recuperados"</div>
+  </div>
+</div>
+
+<div class="hero-actions">
+  <a href="#reporta" class="btn-primary">Reporta tu Caso →</a>
+  <a href="#contexto" class="btn-secondary">Conoce la Historia</a>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- PROCESO QUOTE -->
+
+<div class="proceso-banner">
+  <blockquote class="reveal">
+    "El gobierno morenista de Miguel Ángel Navarro ha convertido el llamado Megaoperativo Nuevo Nayarit 
+    en un sistema de extorsión institucional."
+  </blockquote>
+  <cite class="reveal">— Revista Proceso, Enero 2026 · Reportaje de Elizabeth Rivera Avelar</cite>
+</div>
+
+<!-- CONTEXTO -->
+
+<section id="contexto">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">La situación</div>
+    <h2 class="section-title reveal">¿Qué está pasando en Nayarit?</h2>
+    <p class="section-desc reveal">
+      Un esquema de despojo institucionalizado opera desde el gobierno estatal, utilizando el aparato 
+      judicial y fiscal como herramientas de coerción para apoderarse de terrenos de alto valor turístico 
+      en la Riviera Nayarit.
+    </p>
+
+```
+<div class="context-grid">
+  <div class="context-card reveal">
+    <div class="context-card-icon">
+      <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <h3>Carpetas fabricadas</h3>
+    <p>Se abren investigaciones penales sin fundamento real contra propietarios legítimos, utilizando acusaciones falsas como herramienta de presión para forzar la entrega de propiedades.</p>
+  </div>
+  <div class="context-card reveal">
+    <div class="context-card-icon">
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    </div>
+    <h3>Prisión preventiva como arma</h3>
+    <p>Se ejecutan órdenes de aprehensión arbitrarias y se aplica prisión preventiva para intimidar a propietarios y abogados que se resisten al despojo de sus bienes.</p>
+  </div>
+  <div class="context-card reveal">
+    <div class="context-card-icon">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <h3>Beneficio privado</h3>
+    <p>Las propiedades confiscadas no se destinan al interés público — se canalizan a desarrolladores inmobiliarios conectados políticamente a través del Fondo Soberano Nuevo Nayarit (Fosson).</p>
+  </div>
+  <div class="context-card reveal">
+    <div class="context-card-icon">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    </div>
+    <h3>Red de actores</h3>
+    <p>El operativo involucra al gobernador, al consejero jurídico, a la Fiscalía estatal y a empresarios inmobiliarios vinculados al llamado "clan chilango" y al grupo político del senador Adán Augusto.</p>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline reveal">
+  <div class="timeline-item">
+    <div class="timeline-year">2005 – 2021</div>
+    <div class="timeline-text"><strong>Fideicomiso Bahía de Banderas (Fibba):</strong> Primer instrumento jurídico-financiero utilizado para apropiaciones forzadas de terrenos ejidales y costeros, operando bajo administraciones del PRI.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">Noviembre 2022</div>
+    <div class="timeline-text"><strong>Megaoperativo Nuevo Nayarit:</strong> Al inicio del gobierno de Navarro Quintero, se anuncia el operativo. Se prometen inversiones de $30 mil millones MXN con Marriott International para el proyecto NIA Riviera Nayarit.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">2022 – 2025</div>
+    <div class="timeline-text"><strong>Escalada de despojos:</strong> Se multiplican los aseguramientos de propiedades, las expropiaciones cuestionables y las detenciones arbitrarias de propietarios, abogados y opositores.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">Octubre 2025</div>
+    <div class="timeline-text"><strong>Detención de Benítez Pérez:</strong> El exsubfiscal y exmagistrado, tras revelar desde el exilio los mecanismos del operativo, es arrestado en Nueva Jersey, EE.UU.</div>
+  </div>
+  <div class="timeline-item">
+    <div class="timeline-year">Enero 2026</div>
+    <div class="timeline-text"><strong>Investigación de Proceso:</strong> La revista publica un reportaje exhaustivo documentando el esquema de extorsión institucional y el despojo de tierras turísticas.</div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- CASOS -->
+
+<section id="casos">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Documentación colectiva</div>
+    <h2 class="section-title reveal">Casos Documentados</h2>
+    <p class="section-desc reveal">
+      Estamos construyendo la base de datos más completa de afectados por el Megaoperativo. 
+      Cada caso suma fuerza al expediente jurídico colectivo y evidencia los patrones de abuso.
+    </p>
+
+```
+<div class="cases-counter reveal">
+  <div class="counter-item">
+    <div class="counter-number">100<span class="plus">+</span></div>
+    <div class="counter-label">Víctimas identificadas</div>
+  </div>
+  <div class="counter-item">
+    <div class="counter-number">0</div>
+    <div class="counter-label">Casos registrados</div>
+  </div>
+  <div class="counter-item">
+    <div class="counter-number">0</div>
+    <div class="counter-label">Testimonios verificados</div>
+  </div>
+</div>
+
+<!-- REAL MAP -->
+<div class="map-container reveal">
+  <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=-105.65,20.55,-105.15,20.85&layer=mapnik&marker=20.7,-105.4" allowfullscreen loading="lazy"></iframe>
+  <div class="map-label">
+    <span class="dot"></span>
+    Bahía de Banderas, Nayarit — Zona de afectaciones documentadas
+  </div>
+</div>
+
+<div class="cases-placeholder reveal" style="margin-top: 1.5rem;">
+  <div class="cases-placeholder-icon">
+    <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+  </div>
+  <h3>Registro de casos en construcción</h3>
+  <p>Estamos preparando la plataforma segura para publicar los casos documentados. 
+  Si eres víctima del Megaoperativo, tu testimonio es crucial.</p>
+  <a href="#reporta" class="btn-primary">Registra tu Caso →</a>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- REPORTA -->
+
+<section id="reporta">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Tu testimonio importa</div>
+    <h2 class="section-title reveal">Reporta tu Caso</h2>
+    <p class="section-desc reveal">
+      Cada caso registrado fortalece la acción colectiva. Tu información será tratada con confidencialidad 
+      y utilizada exclusivamente para el caso jurídico y la documentación mediática.
+    </p>
+
+```
+<div class="form-container">
+  <div class="form-info reveal">
+    <h3>¿Por qué registrar tu caso?</h3>
+    <p>
+      Un caso individual puede ser ignorado. Cientos de casos documentados con patrones claros 
+      son imposibles de silenciar. Estamos construyendo un expediente colectivo que será presentado 
+      ante medios nacionales e internacionales, organismos de derechos humanos y tribunales.
+    </p>
+
+    <ul class="form-guarantees">
+      <li><span class="check">✓</span> Tu información personal puede mantenerse confidencial si lo solicitas</li>
+      <li><span class="check">✓</span> Los datos se utilizan exclusivamente para documentación legal y mediática</li>
+      <li><span class="check">✓</span> Puedes participar de forma anónima en el registro público</li>
+      <li><span class="check">✓</span> Un equipo jurídico revisará cada caso para integración al expediente colectivo</li>
+      <li><span class="check">✓</span> Tu testimonio ayuda a demostrar el patrón sistemático de abuso</li>
+    </ul>
+  </div>
+
+  <div class="form-fields reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre (o 'Anónimo')">
+      </div>
+      <div class="form-group">
+        <label>Correo electrónico</label>
+        <input type="email" placeholder="Para contacto privado">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de afectación</label>
+      <select>
+        <option value="">Selecciona una opción</option>
+        <option>Expropiación / confiscación de propiedad</option>
+        <option>Carpeta de investigación fabricada</option>
+        <option>Orden de aprehensión o detención arbitraria</option>
+        <option>Intimidación o amenazas</option>
+        <option>Extorsión directa</option>
+        <option>Aseguramiento de inmueble</option>
+        <option>Presión para venta forzada</option>
+        <option>Otro</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ubicación de la propiedad</label>
+        <input type="text" placeholder="Ej: Punta Mita, Bahía de Banderas">
+      </div>
+      <div class="form-group">
+        <label>Fecha aproximada</label>
+        <input type="text" placeholder="Ej: Marzo 2023">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Describe tu caso</label>
+      <textarea placeholder="Cuéntanos qué sucedió: qué propiedades fueron afectadas, qué autoridades intervinieron, qué documentos tienes, etc."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>¿Tienes documentación de respaldo?</label>
+      <select>
+        <option value="">Selecciona una opción</option>
+        <option>Sí, tengo documentos legales</option>
+        <option>Sí, tengo fotos/videos</option>
+        <option>Sí, ambos</option>
+        <option>No, pero puedo conseguirlos</option>
+        <option>No tengo documentación</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>¿Deseas que tu caso sea público?</label>
+        <select>
+          <option value="">Selecciona</option>
+          <option>Sí, puede publicarse con mi nombre</option>
+          <option>Sí, pero de forma anónima</option>
+          <option>No, solo para uso jurídico interno</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Teléfono (opcional)</label>
+        <input type="tel" placeholder="Para seguimiento">
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;" onclick="alert('Gracias por tu testimonio. En la versión final, este formulario estará conectado a un sistema seguro de almacenamiento. Te contactaremos pronto.')">
+      Enviar Testimonio →
+    </button>
+    <p class="form-note">Al enviar, aceptas que tu información sea utilizada para la documentación del caso colectivo.</p>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ALIADOS -->
+
+<section id="aliados">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Construyendo una red</div>
+    <h2 class="section-title reveal">Para Medios, Abogados e Inversionistas Jurídicos</h2>
+    <p class="section-desc reveal">
+      Este caso necesita aliados. Si eres periodista, abogado o inversionista en litigio estratégico, 
+      aquí está la información que necesitas para involucrarte.
+    </p>
+
+```
+<div class="aliados-grid">
+  <div class="aliado-card reveal">
+    <div class="aliado-tag">Medios de comunicación</div>
+    <h3>Press Kit disponible</h3>
+    <p>Tenemos documentación periodística completa: el reportaje de Proceso, línea de tiempo verificada, datos de propiedades afectadas y testimonios de víctimas dispuestas a hablar.</p>
+    <a href="mailto:prensa@vocesnayarit.org">Solicitar Press Kit →</a>
+  </div>
+  <div class="aliado-card reveal">
+    <div class="aliado-tag">Abogados y bufetes</div>
+    <h3>Caso jurídico colectivo</h3>
+    <p>Buscamos abogados especializados en derechos humanos, derecho inmobiliario y litigio constitucional para construir un caso colectivo.</p>
+    <a href="mailto:legal@vocesnayarit.org">Explorar Colaboración →</a>
+  </div>
+  <div class="aliado-card reveal">
+    <div class="aliado-tag">Inversionistas jurídicos</div>
+    <h3>Litigation Funding</h3>
+    <p>El valor de las propiedades en disputa supera los $50 mil millones MXN. Más de 100 afectados y documentación periodística de primer nivel.</p>
+    <a href="mailto:inversiones@vocesnayarit.org">Evaluar Oportunidad →</a>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Voces Nayarit</div>
+      <p class="footer-tagline">
+        Plataforma colectiva de víctimas del Megaoperativo Nuevo Nayarit. 
+        Documentando el despojo institucionalizado para exigir justicia.
+      </p>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:contacto@vocesnayarit.org">contacto@vocesnayarit.org</a>
+      <a href="mailto:legal@vocesnayarit.org">legal@vocesnayarit.org</a>
+      <a href="mailto:prensa@vocesnayarit.org">prensa@vocesnayarit.org</a>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 Voces Nayarit. Todos los derechos reservados. Esta plataforma es un esfuerzo ciudadano independiente.</p>
+      <p style="margin-top: 0.4rem;">Documentación periodística respaldada por investigación publicada en Revista Proceso, Enero 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL REVEAL -->
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
